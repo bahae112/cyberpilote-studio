@@ -9,6 +9,13 @@ import {
   caseStudyExercise,
   ctfExercise
 } from './objects/exercises'
+import {
+  waveformWidget,
+  spectrumAnalyzerWidget,
+  nicGaugeWidget,
+  driftRadarWidget,
+  ndMockWidget
+} from './objects/widgets'
 
 export const schemaTypes = [
   trainingModule,
@@ -20,4 +27,9 @@ export const schemaTypes = [
   decisionTreeExercise,
   caseStudyExercise,
   ctfExercise,
+  waveformWidget,
+  spectrumAnalyzerWidget,
+  nicGaugeWidget,
+  driftRadarWidget,
+  ndMockWidget,
 ]

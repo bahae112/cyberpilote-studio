@@ -17,9 +17,14 @@ export const section = defineType({
       type: 'array',
       of: [
         defineArrayMember({type: 'block'}),
+        defineArrayMember({type: 'waveformWidget'}),
+        defineArrayMember({type: 'spectrumAnalyzerWidget'}),
+        defineArrayMember({type: 'nicGaugeWidget'}),
+        defineArrayMember({type: 'driftRadarWidget'}),
+        defineArrayMember({type: 'ndMockWidget'}),
         defineArrayMember({
           type: 'object',
-          name: 'callout',
+          name: 'callout',  
           title: 'Encadré (callout)',
           fields: [
             defineField({name: 'variant', type: 'string', options: {list: ['info', 'warning', 'danger', 'success']}}),
