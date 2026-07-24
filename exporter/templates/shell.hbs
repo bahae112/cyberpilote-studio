@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CyberPilote | {{module.title}}</title>
+<link rel="preconnect" href="https://fonts.gstatic.com">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@mdi/font@latest/css/materialdesignicons.min.css">
+<style>
+{{{stylesCss}}}
+</style>
+</head>
+<body>
+
+<nav id="app-nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-brand"><span>CYBERPILOTE</span><span class="nav-brand-badge">ANITI</span></a>
+    <div class="nav-spacer"></div>
+    <div class="nav-right">
+      <span class="nav-mini"><i class="mdi mdi-book-open-page-variant"></i> Un entraînement obligatoire après chaque partie</span>
+    </div>
+  </div>
+</nav>
+<div class="pg-wrap" id="pg-wrap"><div class="pg-fill" id="pg-fill"></div></div>
+
+<section class="page-hero">
+  <img class="hero-bg" id="hero-bg" src="{{module.heroImageUrl}}" alt="{{module.title}}">
+  <div class="hero-overlay"></div>
+</section>
+
+<div class="header-strip" id="app_top">
+  <div class="header-inner">
+    <div class="org-badge"><span>ANITI</span><small>Formation CyberPilote</small></div>
+    <h1>{{module.title}} <small>Module {{module.ordreModule}} / 4</small></h1>
+    <div class="header-sub">{{module.subtitle}}</div>
+    <div class="header-meta">
+      <span class="mi"><i class="mdi mdi-clock-outline"></i> {{module.duree}}</span>
+      <span class="mi"><i class="mdi mdi-layers-outline"></i> {{module.totalParties}} parties séquentielles</span>
+      <span class="mi"><i class="mdi mdi-signal"></i> {{module.niveau}}</span>
+    </div>
+    <div class="tab-group" role="tablist">
+      <button class="tab-btn" data-tab="detail">À propos</button>
+      <button class="tab-btn active" data-tab="view">Apprendre</button>
+      <button class="tab-btn" data-tab="share">Partager</button>
+    </div>
+  </div>
+</div>
+
+<div class="score-strip">
+  <div class="score-strip-inner">
+    <div><div class="score-label">Score de session</div></div>
+    <div class="score-strip-bar"><div class="score-strip-bar-fill" id="scoreBarFill"></div></div>
+    <div style="text-align:right"><div class="score-val"><span id="scoreVal">0</span> / <span id="scoreMax">0</span></div></div>
+  </div>
+</div>
+
+<div class="tab-panel" id="tab-detail">
+  <div class="about-wrap">
+    {{{aboutHtml}}}
+  </div>
+</div>
+
+<div class="tab-panel active" id="tab-view">
+  <div class="learn-shell">
+    <aside class="side-nav" id="sideNav">
+      <div class="sn-head">
+        <span class="sn-head-title">Suivi du module</span>
+        <button class="sn-toggle" data-toggle-sidebar><i class="mdi mdi-chevron-double-left"></i></button>
+      </div>
+      <div class="sn-score">
+        <div class="lab">Progression</div>
+        <div class="val"><span id="sn-score-val">0</span>/<span id="sn-score-max">0</span></div>
+        <div class="bar"><div class="bar-fill" id="sn-bar-fill"></div></div>
+      </div>
+      {{{sideNavHtml}}}
+      <div class="sn-foot">Labellisé ANITI · CNRS · INRIA · DSAC/DGAC</div>
+    </aside>
+    <div class="main-content">
+      {{{slidesHtml}}}
+    </div>
+  </div>
+</div>
+
+<div class="tab-panel" id="tab-share">
+  <div class="share-wrap">
+    <h2 class="share-h2">Partager ce module</h2>
+    <div class="copy-row"><code class="copy-code">{{module.shareUrl}}</code><button class="copy-btn"><i class="mdi mdi-content-copy"></i></button></div>
+    <h2 class="share-h2">Propriété intellectuelle</h2>
+    <div class="badge-cc"><span>CC</span><span class="badge-type">{{module.licence}}</span></div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="ft-copy">Copyright &copy; {{currentYear}} ANITI — Formation CyberPilote Tous Droits Réservés</div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+window.CYBERPILOTE_DATA = {{{dataJson}}};
+</script>
+<script>
+{{{runtimeEngineJs}}}
+</script>
+</body>
+</html>

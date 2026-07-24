@@ -1,0 +1,17 @@
+/*
+  ⚠️ FICHIER À COMPLÉTER ⚠️
+
+  Copiez-collez ici, tel quel, l'intégralité du bloc <style>...</style>
+  de votre fichier GNSS.html d'origine (les variables --primary, --cockpit,
+  toutes les classes .side-nav, .qcm-opt, .sim-box, .nd-screen, etc.)
+
+  C'est du CODE (design system), pas du contenu pédagogique : il ne doit
+  JAMAIS être édité dans Sanity. Il est strictement identique pour les 4
+  modules (GNSS, ACARS_CPDLC, Ingénierie sociale, EFB), ce qui garantit une
+  identité visuelle cohérente sur toute la plateforme.
+
+  Si un jour vous voulez une variante visuelle par module (ex: une couleur
+  d'accent différente pour EFB), ajoutez un champ "couleurAccent" sur le
+  document "module" dans Sanity, et interpolez-le en haut de ce fichier
+  dans generate.js au lieu de le coder en dur ici.
+*/
