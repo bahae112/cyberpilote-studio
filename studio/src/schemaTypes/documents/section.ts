@@ -32,8 +32,25 @@ export const section = defineType({
           name: 'compareTable',
           title: 'Tableau comparatif',
           fields: [
-            defineField({name: 'headers', type: 'array', of: [{type: 'string'}]}),
-            defineField({name: 'rows', type: 'array', of: [{type: 'array', of: [{type: 'string'}]}]})
+            defineField({name: 'headers', title: 'Colonnes (en-têtes)', type: 'array', of: [{type: 'string'}]}),
+            defineField({
+              name: 'rows',
+              title: 'Lignes',
+              type: 'array',
+              of: [
+                defineArrayMember({
+                  type: 'object',
+                  name: 'tableRow',
+                  fields: [
+                    defineField({name: 'cells', title: 'Cellules de la ligne', type: 'array', of: [{type: 'string'}]})
+                  ],
+                  preview: {
+                    select: {cells: 'cells'},
+                    prepare: ({cells}: any) => ({title: (cells || []).join(' | ')})
+                  }
+                })
+              ]
+            })
           ]
         }),
         defineArrayMember({
