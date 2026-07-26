@@ -99,3 +99,38 @@ export const pagesSlugs = defineQuery(`
   *[_type == "page" && defined(slug.current)]
   {"slug": slug.current}
 `)
+
+// ═══════════════════════════════════════════════════
+//  REQUÊTE POUR RÉCUPÉRER UN MODULE DE FORMATION
+// ═══════════════════════════════════════════════════
+
+export const getTrainingModuleQuery = defineQuery(`
+  *[_type == "trainingModule" && slug.current == $slug][0] {
+    _id,
+    _type,
+    title,
+    name,
+    description,
+    heading,
+    subheading,
+    slug,
+    "sections": sections[]->{
+      _id,
+      _type,
+      title,
+      description,
+      order,
+      "body": body[]{
+        ...,
+        // Les widgets (waveform, spectrum, nic, drift, nd) sont inclus automatiquement
+        // via le spread, car ils ont des champs spécifiques (modes, thresholds, etc.)
+        // On pourrait ajouter explicitement leurs champs si besoin, mais le spread suffit.
+      },
+      "exercises": exercises[]->{
+        ...,
+        // Tous les champs des exercices sont récupérés : _type, questions, statements,
+        // scenarios, exerciseKey, etc. Le spread fonctionne pour les tableaux d'objets.
+      }
+    }
+  }
+`)
